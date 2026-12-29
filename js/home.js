@@ -1,6 +1,6 @@
 chrome.storage.sync.get("hideHomePage", function (result) {
   var hideHomePage = result.hideHomePage;
-  randQuote = chooseQuote();
+  var randQuote = chooseQuote();
   window.setInterval(function () {
     var frontAd = document.querySelector("ytd-banner-promo-renderer");
     if (frontAd) {
@@ -12,7 +12,9 @@ chrome.storage.sync.get("hideHomePage", function (result) {
     if (frontVideoAd) {
       frontVideoAd.innerHTML = "";
     }
-    if (hideHomePage == true) {
+    var isHome =
+      window.location.pathname === "/" || window.location.pathname === "/index";
+    if (hideHomePage == true && isHome) {
       var safe = true; // TODO - improve handling of orphaned script -> chrome.runtime.getURL
       try {
         var magicBunny = renderMagic();
